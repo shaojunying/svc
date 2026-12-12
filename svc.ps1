@@ -250,9 +250,15 @@ function Install-Task {
 
 function Restart-Supervisor {
     Get-Supervisor | ForEach-Object { Stop-Process -Id $_.ProcessId -Force; Write-Host "Stopped the supervisor (pid $($_.ProcessId))." }
-    Start-Sleep -Seconds 1
+    # The task ignores a new start while its last run still shows as running.
+    $deadline = (Get-Date).AddSeconds(15)
+    while ((Get-ScheduledTask -TaskName $TaskName).State -eq 'Running' -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300 }
     Start-ScheduledTask -TaskName $TaskName
-    Write-Host 'Started the supervisor again through the scheduled task.'
+    $deadline = (Get-Date).AddSeconds(15)
+    while (-not (Get-Supervisor) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300 }
+    $sup = Get-Supervisor | Select-Object -First 1
+    if ($sup) { Write-Host "Started the supervisor again through the scheduled task (pid $($sup.ProcessId))." }
+    else { Write-Host 'The supervisor did not start. See: svc logs supervisor' -ForegroundColor Red; exit 1 }
 }
 
 switch ($Cmd) {
