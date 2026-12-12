@@ -42,6 +42,14 @@ svc restart worker
 - 🔭 **显示别的工具启动的服务。** 把这类服务配置成 `external`，一条 `svc` 命令就能显示全部服务的状态。
 - 📦 **只有一个文件。** 只需要 `svc.ps1` 和你的 `services.json`。svc 只注册一个计划任务。
 
+## 🎬 演示
+
+<p align="center">
+  <img src="docs/demo.png" alt="svc 显示 5 个演示服务：web、api、worker 在运行，一次性的 warmup 已完成，外部的 tunnel 在运行。taskkill 结束了 worker。7 秒后，svc 显示 worker 又在运行，PID 变了，运行时间是 0m。supervisor 日志显示，它在崩溃 5 秒后重启了 worker。" width="100%">
+</p>
+
+<sub>这是一次真实运行，由 <code>docs/demo/record.ps1</code> 录制。上面的 banner 是示意图。</sub>
+
 ## 🚀 安装
 
 需要 PowerShell 7（`pwsh`）。svc 在 Windows 11 上测试过。
@@ -138,7 +146,9 @@ flowchart LR
 <details>
 <summary><b>🧪 开发</b></summary>
 
-`pwsh test\smoke.ps1` 把 `svc.ps1` 复制到临时目录，用假服务运行它。测试覆盖全部命令、端口检查、`external` 服务和 `oneshot` 服务。测试也覆盖 supervisor：崩溃后重启、尊重手动停止、每个文件夹只有一个 supervisor。测试不改计划任务，也不碰你自己的服务。整个测试约两分钟。退出码是失败的检查项数。
+`pwsh test\smoke.ps1` 把 `svc.ps1` 复制到临时目录，用假服务运行它。测试覆盖全部命令、端口检查、`external` 服务和 `oneshot` 服务。测试也覆盖 supervisor：崩溃后重启、尊重手动停止、每个文件夹只有一个 supervisor。测试不改计划任务，也不碰你自己的服务。整个测试约 2 分钟。退出码是失败的检查项数。
+
+`docs/demo/record.ps1` 在 `C:\tools\svc` 运行演示，记录每条命令和它的输出。录制需要 8000 和 8080 端口，约 3 分钟。然后运行 `python docs/demo/render.py`，按录制结果生成 `docs/demo.png`。渲染需要 Pillow。
 
 </details>
 

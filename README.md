@@ -42,6 +42,14 @@ svc restart worker
 - 🔭 **Shows services it does not own.** Add services that other tools start as `external`, and one `svc` command shows the status of everything.
 - 📦 **One file.** `svc.ps1` and your `services.json`. The only thing it registers is one scheduled task.
 
+## 🎬 Demo
+
+<p align="center">
+  <img src="docs/demo.png" alt="svc shows five demo services: web, api and worker running, a oneshot warmup done, and an external tunnel up. taskkill ends the worker. Seven seconds later, svc shows the worker running again with a new PID and an uptime of 0m. The supervisor log shows that it restarted the worker 5 seconds after the crash." width="100%">
+</p>
+
+<sub>A real run, recorded by <code>docs/demo/record.ps1</code>. The banner above is an illustration.</sub>
+
 ## 🚀 Install
 
 You need PowerShell 7 (`pwsh`). svc is tested on Windows 11.
@@ -139,6 +147,8 @@ Only one supervisor runs for each folder. A named mutex, derived from the folder
 <summary><b>🧪 Development</b></summary>
 
 `pwsh test\smoke.ps1` copies `svc.ps1` to a temp folder and runs it against fake services. It checks the commands, the port check, and `external` and `oneshot` services. It also checks the supervisor: restart after a crash, manual stop respected, one supervisor per folder. It does not touch the scheduled task or your own services. It takes about two minutes. The exit code is the number of failed checks.
+
+`docs/demo/record.ps1` runs the demo in `C:\tools\svc` and records each command with its output. It needs ports 8000 and 8080 and takes about three minutes. `python docs/demo/render.py` then draws `docs/demo.png` from the recording. It needs Pillow.
 
 </details>
 
