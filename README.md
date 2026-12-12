@@ -121,7 +121,7 @@ flowchart LR
     U -. "finds it by title svc:name" .-> C
 ```
 
-Each service is a `cmd.exe` whose command line starts with `title svc:<name> &`. svc finds a service by this marker, so it keeps no PID files. A restarted supervisor finds the services that are already running and does not start them twice.
+Each service is a `cmd.exe` whose command line starts with `title svc:<name> &`. svc finds a service by this marker, so it keeps no PID files for services. A restarted supervisor finds the services that are already running and does not start them twice.
 
 `svc stop` writes `state\<name>.stopped`, and the supervisor skips a service with this mark. When the supervisor starts (at logon), it removes all marks and starts every `autostart` service.
 

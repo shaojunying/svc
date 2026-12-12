@@ -121,7 +121,7 @@ flowchart LR
     U -. "按 title svc:name 找到它" .-> C
 ```
 
-每个服务是一个 `cmd.exe`，它的命令行以 `title svc:<name> &` 开头。svc 按这个标记找服务，所以不需要 PID 文件。supervisor 重启后，能找到已经在运行的服务，不会重复启动。
+每个服务是一个 `cmd.exe`，它的命令行以 `title svc:<name> &` 开头。svc 按这个标记找服务，所以服务不需要 PID 文件。supervisor 重启后，能找到已经在运行的服务，不会重复启动。
 
 `svc stop` 写入 `state\<name>.stopped`。有这个标记的服务，supervisor 跳过。supervisor 启动时（登录时），删除全部标记，再启动所有 `autostart` 服务。
 
