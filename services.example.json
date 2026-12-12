@@ -1,0 +1,52 @@
+{
+  "services": [
+    {
+      "name": "web",
+      "description": "A local web app on http://127.0.0.1:8000/",
+      "command": "python -m http.server 8000 --bind 127.0.0.1",
+      "cwd": "C:\\path\\to\\site",
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      },
+      "port": 8000,
+      "health": "http://127.0.0.1:8000/",
+      "autostart": true,
+      "restart": true
+    },
+    {
+      "name": "worker",
+      "description": "A background worker without a port",
+      "command": "node worker.js",
+      "cwd": "C:\\path\\to\\worker",
+      "autostart": true,
+      "restart": true
+    },
+    {
+      "name": "open-dashboard",
+      "description": "Runs once at logon: opens the web app in the browser",
+      "command": "start \"\" http://127.0.0.1:8000/",
+      "oneshot": true,
+      "autostart": true
+    },
+    {
+      "name": "gateway",
+      "description": "Started by another tool. svc only shows its status and logs.",
+      "external": true,
+      "health": "http://127.0.0.1:9000/healthz",
+      "port": 9000,
+      "start": "Start-ScheduledTask -TaskName 'My gateway'",
+      "stop": "Stop-ScheduledTask -TaskName 'My gateway'",
+      "logs": [
+        "C:\\path\\to\\gateway\\gateway.log"
+      ]
+    },
+    {
+      "name": "sync-agent",
+      "description": "Started by another tool, no port: found by its command line",
+      "external": true,
+      "match": "sync-agent\\.exe",
+      "start": "Start-Process 'C:\\path\\to\\sync-agent.exe'",
+      "stop": "Stop-Process -Name sync-agent"
+    }
+  ]
+}

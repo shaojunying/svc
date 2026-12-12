@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="svc: keep your local background services running on Windows. No console windows, no admin rights, no Windows services. A status table shows each service with its state, health, port, process ID and uptime.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#1b2433"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8ab4f8"/>
+      <stop offset="0.6" stop-color="#78d9ec"/>
+      <stop offset="1" stop-color="#81c995"/>
+    </linearGradient>
+    <style>
+      text { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace; font-size: 17px; fill: #c9d1d9; }
+      .head { fill: #8b949e; font-weight: 600; }
+      .ok { fill: #81c995; }
+      .ext { fill: #8ab4f8; }
+      .dim { fill: #8b949e; }
+      .tag { font-size: 15px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="420" rx="18" fill="url(#bg)"/>
+
+  <!-- logo: three stacked service blocks with status lights -->
+  <g transform="translate(78 44)">
+    <rect x="0" y="0" width="84" height="26" rx="6" fill="#161b22" stroke="#8ab4f8" stroke-width="3"/>
+    <rect x="0" y="34" width="84" height="26" rx="6" fill="#161b22" stroke="#78d9ec" stroke-width="3"/>
+    <rect x="0" y="68" width="84" height="26" rx="6" fill="#161b22" stroke="#81c995" stroke-width="3"/>
+    <circle cx="68" cy="13" r="5" fill="#81c995"/>
+    <circle cx="68" cy="47" r="5" fill="#81c995"/>
+    <circle cx="68" cy="81" r="5" fill="#81c995"/>
+    <rect x="12" y="10" width="34" height="6" rx="3" fill="#30363d"/>
+    <rect x="12" y="44" width="34" height="6" rx="3" fill="#30363d"/>
+    <rect x="12" y="78" width="34" height="6" rx="3" fill="#30363d"/>
+  </g>
+
+  <text x="190" y="100" font-size="64" font-weight="700" fill="url(#title)">svc</text>
+  <text x="318" y="72" font-size="24" fill="#e6edf3" font-weight="600">Keep your local background services running on Windows.</text>
+  <text x="318" y="104" font-size="20" fill="#9da7b3">No console windows. No admin rights. No Windows services.</text>
+
+  <!-- terminal panel -->
+  <g transform="translate(80 150)">
+    <rect width="1120" height="236" rx="12" fill="#161b22" stroke="#30363d"/>
+    <circle cx="22" cy="20" r="6" fill="#f28b82"/>
+    <circle cx="42" cy="20" r="6" fill="#ffcb6b"/>
+    <circle cx="62" cy="20" r="6" fill="#81c995"/>
+    <text x="96" y="25" class="mono dim" font-size="14">pwsh</text>
+
+    <text x="28" y="62" class="mono"><tspan class="ok">&gt;</tspan> svc</text>
+    <text x="28" y="96" class="mono head" xml:space="preserve">NAME        STATE           HEALTH  PORT   PID    UPTIME  AUTO</text>
+    <text x="28" y="122" class="mono" xml:space="preserve">web         <tspan class="ok">running</tspan>         <tspan class="ok">ok</tspan>      8000   14212  3d4h    yes</text>
+    <text x="28" y="146" class="mono" xml:space="preserve">worker      <tspan class="ok">running</tspan>                        9932   3d4h    yes</text>
+    <text x="28" y="170" class="mono" xml:space="preserve">gateway     <tspan class="ext">up (external)</tspan>           9000   7120   5h12m   ext</text>
+    <text x="28" y="194" class="mono" xml:space="preserve">dashboard   <tspan class="dim">done</tspan>                                          yes</text>
+    <text x="28" y="222" class="mono dim">supervisor: running (pid 8804, up 3d4h)</text>
+
+    <!-- callouts -->
+    <g transform="translate(800 74)">
+      <rect width="290" height="40" rx="8" fill="#0d1117" stroke="#30363d"/>
+      <text x="16" y="26" class="tag" fill="#81c995">crashed? restarted within 15 s</text>
+      <rect y="52" width="290" height="40" rx="8" fill="#0d1117" stroke="#30363d"/>
+      <text x="16" y="78" class="tag" fill="#78d9ec">starts at logon, runs as you</text>
+      <rect y="104" width="290" height="40" rx="8" fill="#0d1117" stroke="#30363d"/>
+      <text x="16" y="130" class="tag" fill="#8ab4f8">one log file per service</text>
+    </g>
+  </g>
+</svg>

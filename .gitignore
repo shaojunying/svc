@@ -1,0 +1,6 @@
+# Your own config and runtime files stay local.
+services.json
+services.json.*
+logs/
+state/
+backup/
